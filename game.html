@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guess the Number Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #74ebd5, #ACB6E5);
+      text-align: center;
+      padding: 50px;
+    }
+    .game-container {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      max-width: 400px;
+      margin: auto;
+    }
+    input {
+      padding: 10px;
+      width: 80%;
+      margin: 10px 0;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background: #4CAF50;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    .message {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="game-container">
+    <h2>🎯 Guess the Number (1–100)</h2>
+    <input type="number" id="guessInput" placeholder="Enter your guess">
+    <br>
+    <button onclick="makeGuess()">Guess</button>
+    <div class="message" id="message"></div>
+    <div class="message" id="attempts"></div>
+    <button onclick="restartGame()">Restart</button>
+  </div>
+
+  <script>
+    let number = Math.floor(Math.random() * 100) + 1;
+    let guesses = 0;
+
+    function makeGuess() {
+      let guess = parseInt(document.getElementById("guessInput").value);
+      guesses++;
+
+      if (guess === number) {
+        document.getElementById("message").innerText =
+          `✅ You guessed it! The number was ${number}`;
+        document.getElementById("attempts").innerText =
+          `You guessed it in ${guesses} fuckin attempts.... you are such an idiot .`;
+      } else if (guess > number) {
+        document.getElementById("message").innerText = "⬇️ Lower number please";
+      } else if (guess < number) {
+        document.getElementById("message").innerText = "⬆️ Higher number please";
+      }
+    }
+
+    function restartGame() {
+      number = Math.floor(Math.random() * 100) + 1;
+      guesses = 0;
+      document.getElementById("guessInput").value = "";
+      document.getElementById("message").innerText = "";
+      document.getElementById("attempts").innerText = "";
+    }
+  </script>
+</body>
+</html>
